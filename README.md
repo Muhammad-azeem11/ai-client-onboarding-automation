@@ -2,11 +2,17 @@
 
 AI-powered client onboarding system that automates lead intake, qualification, task creation, and operational workflows using n8n and Django.
 
-## Overview
+## 🎯 The Problem
+Manual client onboarding leads to data entry errors, delayed response times, and fragmented operational tasks. Scaling agencies and service firms need a way to intake clients and immediately trigger backend operations without human bottlenecks.
 
-This project solves the operational bottlenecks of manual client onboarding by orchestrating a fully autonomous workflow. When a prospective client submits an intake form, the system automatically captures the data, triggers a multi-step n8n automation pipeline via webhooks, qualifies the lead, and delegates operational tasks to the appropriate backend systems.
+## 💡 The Solution
+An autonomous client onboarding workflow that captures lead information via a Django backend, triggers non-blocking webhook events, and orchestrates downstream operational tasks (CRM syncing, email notifications, task creation) through n8n.
 
-## Key Features
+## 🤖 Where is AI & Automation Involved?
+- **Workflow Orchestration (n8n):** Replaces manual data entry with multi-step, logic-based data routing.
+- **Webhook Processing:** Asynchronous real-time data handoffs between the web frontend and automation layer.
+
+## ✨ Key Features
 
 - **Automated Lead Intake:** Secure Django backend capturing form submissions and routing them to automation pipelines.
 - **Webhook Orchestration:** Real-time data transfer to n8n workflows for immediate processing.
