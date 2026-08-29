@@ -1,0 +1,460 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ bio.name|default:"Portfolio" }} | Modern Portfolio{% endblock %}</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            950: '#f8fafc',
+                            900: '#ffffff',
+                            800: '#f1f5f9',
+                            700: '#cbd5e1',
+                            600: '#64748b',
+                            500: '#475569',
+                            400: '#334155',
+                            300: '#1e293b',
+                            200: '#0f172a',
+                            100: '#020617',
+                        },
+                        brand: {
+                            50: '#f0f9ff',
+                            400: '#0284c7',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            900: '#075985',
+                            950: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Design System & Stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    
+    <!-- Light Corporate Theme Overrides -->
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+      }
+      /* Override dark Tailwind utility classes */
+      .bg-slate-950, .bg-slate-950\/80, .bg-slate-950\/90, .bg-slate-950\/95,
+      .bg-slate-900, .bg-slate-900\/90, .bg-slate-900\/80, .bg-slate-900\/60, .bg-slate-900\/50, .bg-slate-900\/40,
+      .bg-slate-800, .bg-slate-800\/80, .bg-slate-800\/70, .bg-slate-800\/60, .bg-slate-800\/50, .bg-slate-800\/40, .bg-slate-800\/30 {
+        background-color: #ffffff !important;
+      }
+      .border-slate-800, .border-slate-800\/80, .border-slate-800\/50, .border-slate-800\/60,
+      .border-slate-700, .border-slate-700\/80, .border-slate-700\/60, .border-slate-700\/50, .border-slate-700\/40,
+      .border-white\/10, .border-white\/20, .border-white\/5 {
+        border-color: #e2e8f0 !important;
+      }
+      .text-slate-100, .text-slate-200, .text-white {
+        color: #0f172a !important;
+      }
+      .text-slate-300, .text-slate-400 {
+        color: #475569 !important;
+      }
+      .text-slate-500 {
+        color: #64748b !important;
+      }
+      .glass-nav {
+        background: rgba(255, 255, 255, 0.88) !important;
+        border-bottom: 1px solid #e2e8f0 !important;
+        box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.05) !important;
+      }
+      .glass-card {
+        background: #ffffff !important;
+        border: 1px solid #e2e8f0 !important;
+        box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.04) !important;
+      }
+      .glass-card:hover {
+        background: #ffffff !important;
+        border-color: #cbd5e1 !important;
+        box-shadow: 0 12px 20px -5px rgba(15, 23, 42, 0.08) !important;
+      }
+      .glass-badge {
+        background: #f0f9ff !important;
+        border: 1px solid #bae6fd !important;
+        color: #0284c7 !important;
+      }
+      /* Form Input & Budget Pill light theme overrides */
+      .clm-input, input, select, textarea {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+        border-color: #cbd5e1 !important;
+      }
+      ::placeholder,
+      .clm-input::placeholder,
+      input::placeholder,
+      textarea::placeholder {
+        color: #64748b !important;
+        opacity: 1 !important;
+        -webkit-text-fill-color: #64748b !important;
+      }
+      .clm-input:focus, input:focus, select:focus, textarea:focus {
+        border-color: #0284c7 !important;
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18) !important;
+      }
+      .budget-pill-inner {
+        background-color: #ffffff !important;
+        color: #334155 !important;
+        border: 1.5px solid #cbd5e1 !important;
+      }
+      .budget-pill input:checked + .budget-pill-inner {
+        background-color: #f0f9ff !important;
+        color: #0284c7 !important;
+        border-color: #0284c7 !important;
+        box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.18) !important;
+      }
+      .budget-pill:hover .budget-pill-inner {
+        background-color: #f8fafc !important;
+        color: #0284c7 !important;
+        border-color: #0284c7 !important;
+      }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col relative selection:bg-sky-500 selection:text-white bg-grid-pattern">
+
+    <!-- TOP SCROLL PROGRESS INDICATOR BAR -->
+    <div id="scroll-progress" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-sky-400 via-indigo-500 to-purple-500 z-50 transition-all duration-75" style="width: 0%;"></div>
+
+    <!-- BACKGROUND ANIMATED PARTICLE CANVAS & LIGHTING BLOBS -->
+    <canvas id="particle-canvas"></canvas>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+    <div class="ambient-glow-3"></div>
+
+    <!-- GLASSMORPHIC STICKY NAVIGATION BAR -->
+    <nav class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- Brand Logo / Badge -->
+            <a href="{% url 'home' %}#bio" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-400 to-indigo-600 p-[2px] shadow-lg shadow-sky-500/20 group-hover:scale-105 transition-transform duration-300">
+                    <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center font-bold text-sky-400 text-lg">
+                        {{ bio.name|slice:":1"|default:"P" }}
+                    </div>
+                </div>
+                <div>
+                    <span class="font-bold text-lg tracking-tight text-white group-hover:text-sky-400 transition-colors">
+                        {{ bio.name|default:"Portfolio" }}
+                    </span>
+                    <span class="block text-[10px] uppercase tracking-widest text-slate-400 font-mono">
+                        {{ bio.title|default:"Full-Stack & Agentic AI Developer" }}
+                    </span>
+                </div>
+            </a>
+
+            <!-- Desktop Menu with Smooth Scroll Anchors -->
+            <div class="hidden md:flex items-center space-x-7 text-sm font-semibold">
+                <a href="{% url 'home' %}#bio" data-section="bio" class="nav-link text-slate-300 hover:text-sky-400 py-1 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-user-tie text-xs opacity-70"></i>
+                    <span>Bio</span>
+                </a>
+                <a href="{% url 'home' %}#ai-agents" data-section="ai-agents" class="nav-link text-slate-300 hover:text-sky-400 py-1 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-robot text-xs text-sky-400"></i>
+                    <span>AI & Agentic AI</span>
+                </a>
+                <a href="{% url 'home' %}#education" data-section="education" class="nav-link text-slate-300 hover:text-sky-400 py-1 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-graduation-cap text-xs opacity-70"></i>
+                    <span>Education</span>
+                </a>
+                <a href="{% url 'home' %}#skills" data-section="skills" class="nav-link text-slate-300 hover:text-sky-400 py-1 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-code text-xs opacity-70"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="{% url 'home' %}#experience" data-section="experience" class="nav-link text-slate-300 hover:text-sky-400 py-1 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-briefcase text-xs opacity-70"></i>
+                    <span>Experience</span>
+                </a>
+                <a href="{% url 'home' %}#projects" data-section="projects" class="nav-link text-slate-300 hover:text-sky-400 py-1 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-layer-group text-xs opacity-70"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="{% url 'home' %}#testimonials" data-section="testimonials" class="nav-link text-slate-300 hover:text-sky-400 py-1 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-star text-xs opacity-70"></i>
+                    <span>Reviews</span>
+                </a>
+                <a href="{% url 'home' %}#contact" data-section="contact" class="nav-link text-slate-300 hover:text-sky-400 py-1 transition-colors flex items-center space-x-1.5">
+                    <i class="fa-solid fa-paper-plane text-xs opacity-70"></i>
+                    <span>Contact</span>
+                </a>
+                <a href="{% url 'leads:inquiry' %}" class="nav-link-cta flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 hover:border-emerald-400/60 text-emerald-400 hover:text-emerald-300 transition-all duration-300 text-sm font-semibold">
+                    <i class="fa-solid fa-handshake text-xs"></i>
+                    <span>Hire Me</span>
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-white p-2 focus:outline-none" aria-label="Toggle menu">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-slate-950/95 px-6 py-4 space-y-3">
+            <a href="{% url 'home' %}#bio" data-section="bio" class="mobile-nav-link block py-2 text-slate-300 hover:text-sky-400 font-medium border-b border-slate-800/50">
+                <i class="fa-solid fa-user-tie w-6 text-sky-400"></i> Bio
+            </a>
+            <a href="{% url 'home' %}#ai-agents" data-section="ai-agents" class="mobile-nav-link block py-2 text-slate-300 hover:text-sky-400 font-medium border-b border-slate-800/50">
+                <i class="fa-solid fa-robot w-6 text-sky-400"></i> AI & Agentic AI
+            </a>
+            <a href="{% url 'home' %}#education" data-section="education" class="mobile-nav-link block py-2 text-slate-300 hover:text-sky-400 font-medium border-b border-slate-800/50">
+                <i class="fa-solid fa-graduation-cap w-6 text-sky-400"></i> Education
+            </a>
+            <a href="{% url 'home' %}#skills" data-section="skills" class="mobile-nav-link block py-2 text-slate-300 hover:text-sky-400 font-medium border-b border-slate-800/50">
+                <i class="fa-solid fa-code w-6 text-sky-400"></i> Skills
+            </a>
+            <a href="{% url 'home' %}#experience" data-section="experience" class="mobile-nav-link block py-2 text-slate-300 hover:text-sky-400 font-medium border-b border-slate-800/50">
+                <i class="fa-solid fa-briefcase w-6 text-sky-400"></i> Experience
+            </a>
+            <a href="{% url 'home' %}#projects" data-section="projects" class="mobile-nav-link block py-2 text-slate-300 hover:text-sky-400 font-medium border-b border-slate-800/50">
+                <i class="fa-solid fa-layer-group w-6 text-sky-400"></i> Projects
+            </a>
+            <a href="{% url 'home' %}#testimonials" data-section="testimonials" class="mobile-nav-link block py-2 text-slate-300 hover:text-sky-400 font-medium border-b border-slate-800/50">
+                <i class="fa-solid fa-star w-6 text-amber-400"></i> Reviews
+            </a>
+            <a href="{% url 'home' %}#contact" data-section="contact" class="mobile-nav-link block py-2 text-slate-300 hover:text-sky-400 font-medium">
+                <i class="fa-solid fa-paper-plane w-6 text-sky-400"></i> Contact
+            </a>
+            <a href="{% url 'leads:inquiry' %}" class="mobile-nav-link block py-2 text-emerald-400 hover:text-emerald-300 font-semibold border-t border-slate-800/50 mt-1 pt-3">
+                <i class="fa-solid fa-handshake w-6 text-emerald-400"></i> Hire Me
+            </a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-6 py-12 relative z-10 space-y-16">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- MODERN CONTACT FOOTER (ANCHOR ID: #contact) -->
+    <footer id="contact" class="relative z-10 border-t border-slate-800/80 bg-slate-950/80 backdrop-blur-md pt-16 pb-12 mt-20 scroll-mt-20">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-slate-800/60">
+                <!-- Branding column -->
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-extrabold text-white tracking-tight">{{ bio.name|default:"Portfolio" }}</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        {{ bio.title|default:"Full-Stack & Agentic AI Developer building next-gen web & AI solutions." }}
+                    </p>
+                    {% if bio.linkedin %}
+                    <div class="pt-2">
+                        <a href="{{ bio.linkedin }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2 rounded-full bg-slate-900 hover:bg-sky-500/20 text-slate-300 hover:text-sky-400 border border-slate-700/80 transition-all shadow-md">
+                            <i class="fa-brands fa-linkedin text-sm text-sky-400"></i>
+                            <span>Connect on LinkedIn</span>
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Quick Navigation column -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-300 font-mono">Quick Navigation</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="{% url 'home' %}#bio" class="hover:text-sky-400 transition-colors">Bio & About</a></li>
+                        <li><a href="{% url 'home' %}#ai-agents" class="hover:text-sky-400 transition-colors">AI & Agentic AI</a></li>
+                        <li><a href="{% url 'home' %}#education" class="hover:text-sky-400 transition-colors">Education</a></li>
+                        <li><a href="{% url 'home' %}#skills" class="hover:text-sky-400 transition-colors">Technical Skills</a></li>
+                        <li><a href="{% url 'home' %}#experience" class="hover:text-sky-400 transition-colors">Work Experience</a></li>
+                        <li><a href="{% url 'home' %}#projects" class="hover:text-sky-400 transition-colors">Featured Projects</a></li>
+                        <li><a href="{% url 'home' %}#testimonials" class="hover:text-amber-400 transition-colors">Client Reviews</a></li>
+                        <li>
+                            <a href="{% url 'leads:inquiry' %}" class="footer-hire-link text-emerald-400 hover:text-emerald-300 font-semibold transition-colors">
+                                <i class="fa-solid fa-handshake text-[11px]"></i> Hire Me
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Direct Contact Details -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-300 font-mono">Get In Touch</h4>
+                    <div class="space-y-3 text-sm text-slate-400">
+                        {% if bio.email %}
+                        <p class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-sky-400 w-4 flex-shrink-0"></i>
+                            <a href="mailto:{{ bio.email }}" class="hover:text-white transition-colors">{{ bio.email }}</a>
+                        </p>
+                        {% endif %}
+                        {% if bio.phone %}
+                        <p class="flex items-center space-x-3">
+                            <i class="fa-brands fa-whatsapp text-green-400 w-4 flex-shrink-0"></i>
+                            <a href="https://wa.me/923336541388" target="_blank" class="hover:text-green-400 transition-colors">{{ bio.phone }}</a>
+                        </p>
+                        {% endif %}
+                        {% if bio.location %}
+                        <p class="flex items-center space-x-3">
+                            <i class="fa-solid fa-location-dot text-sky-400 w-4 flex-shrink-0"></i>
+                            <span>{{ bio.location }}</span>
+                        </p>
+                        {% endif %}
+                        <p class="flex items-center space-x-3">
+                            <i class="fa-brands fa-github text-purple-400 w-4 flex-shrink-0"></i>
+                            <a href="https://github.com/Muhammad-azeem11" target="_blank" class="hover:text-purple-400 transition-colors">github.com/Muhammad-azeem11</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright -->
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© {% now "Y" %} {{ bio.name|default:"Portfolio" }}. All Rights Reserved.</p>
+                <p class="font-mono text-[11px] text-slate-600">Built with Django & Tailwind CSS</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING BACK TO TOP BUTTON -->
+    <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Back to top" 
+            class="fixed bottom-8 right-8 z-50 w-12 h-12 rounded-full bg-slate-900/90 text-sky-400 border border-sky-500/30 backdrop-blur-md shadow-xl flex items-center justify-center hover:bg-sky-500 hover:text-white hover:border-sky-400 transition-all duration-300 transform hover:scale-110">
+        <i class="fa-solid fa-arrow-up text-lg"></i>
+    </button>
+
+    <!-- SCRIPTS FOR INTERACTIVE ONE-PAGE SCROLL, PROGRESS & PARTICLES -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                if (mobileMenu.classList.contains('hidden')) {
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                } else {
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                }
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+        }
+
+        // 2. Scroll Progress Bar & Back-to-Top Button Visibility
+        const progressBar = document.getElementById('scroll-progress');
+        const backToTopBtn = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+
+            if (progressBar) {
+                progressBar.style.width = scrolled + '%';
+            }
+
+            if (backToTopBtn) {
+                if (winScroll > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+            }
+        });
+
+        // 3. Scrollspy - Highlight Active Nav Item on Scroll
+        const sections = document.querySelectorAll('section[id], footer[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        function updateActiveNav() {
+            let currentSection = '';
+            const scrollPosition = window.scrollY + 200;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        window.addEventListener('load', updateActiveNav);
+
+        // 4. Subtle Background Particle Animation Canvas
+        const canvas = document.getElementById('particle-canvas');
+        if (canvas) {
+            const ctx = canvas.getContext('2d');
+            let width = canvas.width = window.innerWidth;
+            let height = canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            });
+
+            const particles = [];
+            const particleCount = 45;
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 1.8 + 0.5,
+                    vx: (Math.random() - 0.5) * 0.3,
+                    vy: (Math.random() - 0.5) * 0.3,
+                    alpha: Math.random() * 0.5 + 0.2
+                });
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0) p.x = width;
+                    if (p.x > width) p.x = 0;
+                    if (p.y < 0) p.y = height;
+                    if (p.y > height) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(56, 189, 248, ${p.alpha})`;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animateParticles);
+            }
+
+            animateParticles();
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

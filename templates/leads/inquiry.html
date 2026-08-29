@@ -1,0 +1,437 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Hire Me | Client Lead Inquiry — Muhammad Azeem Zahid{% endblock %}
+
+{% block content %}
+<!-- ╔══════════════════════════════════════════════════════════════════╗
+     ║       CLIENT LEAD MANAGEMENT — INQUIRY PAGE                    ║
+     ╚══════════════════════════════════════════════════════════════════╝ -->
+
+<section id="hire-me" class="space-y-12 scroll-mt-20">
+
+  <!-- ── Page Header ─────────────────────────────────────────────────────── -->
+  <div class="relative overflow-hidden">
+    <!-- Background accent blob -->
+    <div class="absolute -top-10 -right-10 w-72 h-72 bg-emerald-500/8 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-sky-500/8 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative glass-card rounded-3xl p-8 md:p-12 border border-slate-700/60">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+
+        <!-- Left: Copy -->
+        <div class="space-y-4 max-w-xl">
+          <div class="flex items-center space-x-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+              <i class="fa-solid fa-handshake text-emerald-400 text-xl"></i>
+            </div>
+            <div>
+              <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">
+                Hire Me / Work Together
+              </h1>
+              <p class="text-xs font-mono text-emerald-400 uppercase tracking-widest mt-0.5">Client Lead Inquiry Form</p>
+            </div>
+          </div>
+          <p class="text-slate-300 leading-relaxed text-base">
+            Got a project in mind? Whether it's a full-stack web app, an AI-powered automation pipeline,
+            or a REST API — fill in the form and I'll respond within <strong class="text-white">24 hours</strong>.
+          </p>
+          <!-- Trust badges -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <i class="fa-solid fa-circle-check text-[10px]"></i><span>Free Consultation</span>
+            </span>
+            <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+              <i class="fa-solid fa-bolt text-[10px]"></i><span>Fast Response</span>
+            </span>
+            <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/20">
+              <i class="fa-solid fa-shield-halved text-[10px]"></i><span>100% Confidential</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Right: Quick stats -->
+        <div class="grid grid-cols-2 gap-4 flex-shrink-0">
+          <div class="glass-card rounded-2xl p-4 text-center border border-slate-700/40 hover:border-emerald-500/30 transition-colors">
+            <div class="text-2xl font-extrabold gradient-text-sky">24h</div>
+            <div class="text-xs text-slate-400 mt-1 font-mono">Response Time</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center border border-slate-700/40 hover:border-emerald-500/30 transition-colors">
+            <div class="text-2xl font-extrabold gradient-text-sky">100%</div>
+            <div class="text-xs text-slate-400 mt-1 font-mono">Satisfaction</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center border border-slate-700/40 hover:border-emerald-500/30 transition-colors">
+            <div class="text-2xl font-extrabold gradient-text-sky">5+</div>
+            <div class="text-xs text-slate-400 mt-1 font-mono">Services</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 text-center border border-slate-700/40 hover:border-emerald-500/30 transition-colors">
+            <div class="text-2xl font-extrabold gradient-text-sky">AI</div>
+            <div class="text-xs text-slate-400 mt-1 font-mono">Specialisation</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main Grid: Form + Sidebar ───────────────────────────────────────── -->
+  <div class="grid lg:grid-cols-3 gap-8 items-start">
+
+    <!-- ── INQUIRY FORM (spans 2 cols on lg) ──────────────────────────────── -->
+    <div class="lg:col-span-2">
+      <div class="glass-card rounded-3xl p-8 border border-slate-700/60 relative overflow-hidden" id="inquiry-card">
+        <!-- Subtle corner accent -->
+        <div class="absolute top-0 right-0 w-40 h-40 bg-sky-500/5 rounded-full blur-2xl pointer-events-none"></div>
+
+        <!-- Form Header -->
+        <div class="flex items-center space-x-3 mb-8 pb-6 border-b border-slate-800/80">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
+            <i class="fa-solid fa-paper-plane text-sky-400"></i>
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-white">Send Your Inquiry</h2>
+            <p class="text-xs text-slate-400 font-mono">All fields marked <span class="text-red-400">*</span> are required</p>
+          </div>
+        </div>
+
+        <!-- ── THE FORM ──────────────────────────────────────────────────── -->
+        <form id="lead-form" novalidate class="space-y-6">
+
+          <!-- Row 1: Name + Email -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Name -->
+            <div class="form-group">
+              <label for="f-name" class="clm-label">
+                <i class="fa-solid fa-user text-[10px]"></i> Full Name <span class="text-red-400">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="text" id="f-name" name="name"
+                  class="clm-input"
+                  placeholder="Muhammad Azeem"
+                  autocomplete="name"
+                  maxlength="150"
+                  required
+                />
+                <div class="clm-input-icon"><i class="fa-solid fa-user"></i></div>
+              </div>
+              <p class="clm-error hidden" id="err-name"></p>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label for="f-email" class="clm-label">
+                <i class="fa-solid fa-envelope text-[10px]"></i> Email Address <span class="text-red-400">*</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="email" id="f-email" name="email"
+                  class="clm-input"
+                  placeholder="you@example.com"
+                  autocomplete="email"
+                  required
+                />
+                <div class="clm-input-icon"><i class="fa-solid fa-envelope"></i></div>
+              </div>
+              <p class="clm-error hidden" id="err-email"></p>
+            </div>
+          </div>
+
+          <!-- Row 2: Phone + Service -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Phone -->
+            <div class="form-group">
+              <label for="f-phone" class="clm-label">
+                <i class="fa-brands fa-whatsapp text-[10px]"></i> WhatsApp / Phone
+                <span class="text-slate-500 text-[10px] font-normal">(optional)</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="tel" id="f-phone" name="phone"
+                  class="clm-input"
+                  placeholder="+92 300 0000000"
+                  autocomplete="tel"
+                  maxlength="30"
+                />
+                <div class="clm-input-icon"><i class="fa-brands fa-whatsapp text-green-400"></i></div>
+              </div>
+              <p class="clm-error hidden" id="err-phone"></p>
+            </div>
+
+            <!-- Service Type -->
+            <div class="form-group">
+              <label for="f-service" class="clm-label">
+                <i class="fa-solid fa-gears text-[10px]"></i> Service Needed <span class="text-red-400">*</span>
+              </label>
+              <div class="relative">
+                <select id="f-service" name="service_type" class="clm-input clm-select" required>
+                  <option value="" disabled selected>— Select a service —</option>
+                  <option value="full_stack">Full-Stack Web Development</option>
+                  <option value="agentic_ai">Agentic AI / LLM Integration</option>
+                  <option value="automation">Workflow Automation</option>
+                  <option value="api">API Development &amp; Integration</option>
+                  <option value="consulting">Consulting / Code Review</option>
+                  <option value="other">Other</option>
+                </select>
+                <div class="clm-input-icon pointer-events-none"><i class="fa-solid fa-chevron-down text-xs"></i></div>
+              </div>
+              <p class="clm-error hidden" id="err-service_type"></p>
+            </div>
+          </div>
+
+          <!-- Row 3: Company + Deadline -->
+          <div class="grid md:grid-cols-2 gap-5">
+            <!-- Company -->
+            <div class="form-group">
+              <label for="f-company" class="clm-label">
+                <i class="fa-solid fa-building text-[10px]"></i> Company
+                <span class="text-slate-500 text-[10px] font-normal">(optional)</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="text" id="f-company" name="company"
+                  class="clm-input"
+                  placeholder="Acme Corp"
+                  autocomplete="organization"
+                  maxlength="150"
+                />
+                <div class="clm-input-icon"><i class="fa-solid fa-building"></i></div>
+              </div>
+              <p class="clm-error hidden" id="err-company"></p>
+            </div>
+
+            <!-- Deadline -->
+            <div class="form-group">
+              <label for="f-deadline" class="clm-label">
+                <i class="fa-solid fa-calendar-day text-[10px]"></i> Target Deadline
+                <span class="text-slate-500 text-[10px] font-normal">(optional)</span>
+              </label>
+              <div class="relative">
+                <input
+                  type="date" id="f-deadline" name="deadline"
+                  class="clm-input"
+                />
+                <div class="clm-input-icon"><i class="fa-solid fa-calendar-day"></i></div>
+              </div>
+              <p class="clm-error hidden" id="err-deadline"></p>
+            </div>
+          </div>
+
+          <!-- Row 4: Budget -->
+          <div class="form-group">
+            <label class="clm-label mb-3 block">
+              <i class="fa-solid fa-dollar-sign text-[10px]"></i> Budget Range
+              <span class="text-slate-500 text-[10px] font-normal">(optional)</span>
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5" id="budget-group" role="group" aria-label="Budget range">
+              <label class="budget-pill">
+                <input type="radio" name="budget_range" value="under_1k" class="sr-only">
+                <span class="budget-pill-inner">Under $1K</span>
+              </label>
+              <label class="budget-pill">
+                <input type="radio" name="budget_range" value="1k_5k" class="sr-only">
+                <span class="budget-pill-inner">$1K – $5K</span>
+              </label>
+              <label class="budget-pill">
+                <input type="radio" name="budget_range" value="5k_10k" class="sr-only">
+                <span class="budget-pill-inner">$5K – $10K</span>
+              </label>
+              <label class="budget-pill">
+                <input type="radio" name="budget_range" value="10k_plus" class="sr-only">
+                <span class="budget-pill-inner">$10K+</span>
+              </label>
+              <label class="budget-pill">
+                <input type="radio" name="budget_range" value="undisclosed" checked class="sr-only">
+                <span class="budget-pill-inner">Flexible</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Row 4: Message -->
+          <div class="form-group">
+            <label for="f-message" class="clm-label">
+              <i class="fa-solid fa-message text-[10px]"></i> Project Description <span class="text-red-400">*</span>
+            </label>
+            <div class="relative">
+              <textarea
+                id="f-message" name="message"
+                class="clm-input clm-textarea"
+                placeholder="Describe your project: What are you building? What's the tech stack you prefer? Any deadlines?"
+                rows="5"
+                maxlength="5000"
+                required
+              ></textarea>
+            </div>
+            <div class="flex items-center justify-between mt-1.5">
+              <p class="clm-error hidden" id="err-message"></p>
+              <span class="text-xs text-slate-500 font-mono ml-auto" id="char-counter">0 / 5000</span>
+            </div>
+          </div>
+
+          <!-- ── Submit Button ─────────────────────────────────────────── -->
+          <div class="pt-2">
+            <button type="submit" id="submit-btn" class="clm-btn-primary w-full group">
+              <!-- Default state -->
+              <span id="btn-default" class="flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-paper-plane group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300"></i>
+                <span>Send Inquiry</span>
+              </span>
+              <!-- Loading state -->
+              <span id="btn-loading" class="hidden flex items-center justify-center space-x-2">
+                <svg class="animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                <span>Sending…</span>
+              </span>
+            </button>
+
+            <p class="text-center text-xs text-slate-500 mt-3 font-mono">
+              <i class="fa-solid fa-lock text-[10px] text-slate-600"></i>
+              Your data is encrypted and never shared with third parties.
+            </p>
+          </div>
+        </form>
+
+        <!-- ── SUCCESS STATE ─────────────────────────────────────────────── -->
+        <div id="form-success" class="hidden text-center space-y-6 py-8">
+          <div class="relative inline-block">
+            <div class="w-20 h-20 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center mx-auto success-bounce">
+              <i class="fa-solid fa-circle-check text-4xl text-emerald-400"></i>
+            </div>
+            <div class="absolute -top-1 -right-1 w-6 h-6 bg-emerald-400 rounded-full flex items-center justify-center">
+              <i class="fa-solid fa-check text-xs text-slate-950"></i>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-2xl font-extrabold text-white">Inquiry Sent!</h3>
+            <p class="text-slate-300 text-sm leading-relaxed max-w-sm mx-auto" id="success-message">
+              Thank you! Your inquiry has been received. I'll get back to you within 24 hours.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+            <button id="send-another-btn" class="clm-btn-secondary inline-flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>Send Another</span>
+            </button>
+            <a href="/" class="clm-btn-ghost inline-flex items-center justify-center space-x-2">
+              <i class="fa-solid fa-house"></i>
+              <span>Back to Portfolio</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ── GLOBAL ERROR BANNER ───────────────────────────────────────── -->
+        <div id="form-global-error" class="hidden mt-6 p-4 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start space-x-3">
+          <i class="fa-solid fa-triangle-exclamation text-red-400 mt-0.5 flex-shrink-0"></i>
+          <div>
+            <p class="text-sm font-semibold text-red-300">Submission failed</p>
+            <p class="text-xs text-red-400 mt-0.5" id="global-error-text">
+              Something went wrong. Please check the fields above and try again.
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /glass-card -->
+    </div><!-- /form column -->
+
+    <!-- ── SIDEBAR ─────────────────────────────────────────────────────────── -->
+    <div class="space-y-5">
+
+      <!-- Services Offered -->
+      <div class="glass-card rounded-2xl p-6 border border-slate-700/50">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-300 font-mono mb-4">
+          <i class="fa-solid fa-rocket text-sky-400 mr-1.5"></i> Services Offered
+        </h3>
+        <ul class="space-y-3">
+          {% for service in services %}
+          <li class="flex items-start space-x-3 group cursor-default">
+            <div class="w-8 h-8 rounded-lg bg-slate-800/90 border border-slate-700/60 flex items-center justify-center flex-shrink-0 group-hover:border-sky-500/40 group-hover:bg-sky-500/10 transition-all">
+              <i class="{{ service.icon }} text-sky-400 text-xs"></i>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-slate-200 group-hover:text-sky-400 transition-colors">{{ service.name }}</p>
+              <p class="text-xs text-slate-500 leading-snug">{{ service.desc }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <!-- Direct Contact -->
+      <div class="glass-card rounded-2xl p-6 border border-slate-700/50">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-300 font-mono mb-4">
+          <i class="fa-solid fa-address-book text-emerald-400 mr-1.5"></i> Direct Contact
+        </h3>
+        <div class="space-y-3">
+          {% if bio.email %}
+          <a href="mailto:{{ bio.email }}"
+             class="flex items-center space-x-3 text-sm text-slate-400 hover:text-sky-400 transition-colors group p-2 rounded-lg hover:bg-slate-800/60">
+            <div class="w-8 h-8 rounded-lg bg-slate-800/90 border border-slate-700/60 flex items-center justify-center flex-shrink-0 group-hover:border-sky-500/40 transition-all">
+              <i class="fa-solid fa-envelope text-sky-400 text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] text-slate-500 font-mono uppercase">Email</p>
+              <p class="text-sm font-medium text-slate-300 group-hover:text-sky-400 transition-colors truncate">{{ bio.email }}</p>
+            </div>
+          </a>
+          {% endif %}
+          {% if bio.phone %}
+          <a href="https://wa.me/{{ bio.phone|cut:'+' }}" target="_blank" rel="noopener noreferrer"
+             class="flex items-center space-x-3 text-sm text-slate-400 hover:text-green-400 transition-colors group p-2 rounded-lg hover:bg-slate-800/60">
+            <div class="w-8 h-8 rounded-lg bg-slate-800/90 border border-slate-700/60 flex items-center justify-center flex-shrink-0 group-hover:border-green-500/40 transition-all">
+              <i class="fa-brands fa-whatsapp text-green-400 text-sm"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] text-slate-500 font-mono uppercase">WhatsApp</p>
+              <p class="text-sm font-medium text-slate-300 group-hover:text-green-400 transition-colors">{{ bio.phone }}</p>
+            </div>
+          </a>
+          {% endif %}
+          {% if bio.linkedin %}
+          <a href="{{ bio.linkedin }}" target="_blank" rel="noopener noreferrer"
+             class="flex items-center space-x-3 text-sm text-slate-400 hover:text-sky-400 transition-colors group p-2 rounded-lg hover:bg-slate-800/60">
+            <div class="w-8 h-8 rounded-lg bg-slate-800/90 border border-slate-700/60 flex items-center justify-center flex-shrink-0 group-hover:border-sky-500/40 transition-all">
+              <i class="fa-brands fa-linkedin text-sky-400 text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[10px] text-slate-500 font-mono uppercase">LinkedIn</p>
+              <p class="text-sm font-medium text-slate-300 group-hover:text-sky-400 transition-colors">View Profile</p>
+            </div>
+          </a>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Process Timeline -->
+      <div class="glass-card rounded-2xl p-6 border border-slate-700/50">
+        <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-300 font-mono mb-5">
+          <i class="fa-solid fa-timeline text-purple-400 mr-1.5"></i> How It Works
+        </h3>
+        <ol class="space-y-4 relative">
+          <!-- Vertical line -->
+          <div class="absolute left-4 top-4 bottom-4 w-px bg-gradient-to-b from-sky-500/40 via-purple-500/30 to-emerald-500/20"></div>
+          {% for step in process_steps %}
+          <li class="flex items-start space-x-4 pl-2">
+            <div class="w-8 h-8 rounded-full bg-slate-800/90 border border-{{ step.color }}-500/30 flex items-center justify-center flex-shrink-0 text-{{ step.color }}-400 text-xs font-bold z-10">
+              {{ step.num }}
+            </div>
+            <div class="pt-1 min-w-0">
+              <p class="text-sm font-semibold text-slate-200">{{ step.title }}</p>
+              <p class="text-xs text-slate-500 leading-snug">{{ step.desc }}</p>
+            </div>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+
+    </div><!-- /sidebar -->
+
+  </div><!-- /main grid -->
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/lead_form.js' %}?v=2"></script>
+{% endblock %}

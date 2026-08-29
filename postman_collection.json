@@ -1,0 +1,432 @@
+{
+	"info": {
+		"_postman_id": "c1f76239-lead-mgmt-api-v1",
+		"name": "Client Lead Management System API",
+		"description": "Complete Postman API Collection for Muhammad Azeem Zahid's Django Client Lead Management System.\nIncludes Public Inquiries, Webhook Integrations, and Admin CRUD endpoints for Leads and Tasks.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://127.0.0.1:8000",
+			"type": "string"
+		},
+		{
+			"key": "webhook_secret",
+			"value": "change-me-in-production",
+			"type": "string"
+		},
+		{
+			"key": "lead_id",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "task_id",
+			"value": "1",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Public & Client Inquiries",
+			"item": [
+				{
+					"name": "Submit Inquiry Form (JSON)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-CSRFToken",
+								"value": "{{csrf_token}}",
+								"description": "Django CSRF Token obtained from browser session or cookie"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Alexander Vance\",\n  \"email\": \"alex.vance@techcorp.io\",\n  \"phone\": \"+1 555 234 5678\",\n  \"service_type\": \"full_stack\",\n  \"budget_range\": \"5k_10k\",\n  \"message\": \"We need a full-stack Django & React web platform with automated workflow integration.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/submit/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"submit",
+								""
+							]
+						},
+						"description": "Submits a new client inquiry via AJAX JSON payload. Triggers WhatsApp notification."
+					},
+					"response": []
+				},
+				{
+					"name": "Submit Inquiry Form (Form Encoded)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/x-www-form-urlencoded"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "name",
+									"value": "Sarah Jenkins",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "sarah@ai-ventures.com",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "+44 7911 123456",
+									"type": "text"
+								},
+								{
+									"key": "service_type",
+									"value": "agentic_ai",
+									"type": "text"
+								},
+								{
+									"key": "budget_range",
+									"value": "10k_plus",
+									"type": "text"
+								},
+								{
+									"key": "message",
+									"value": "Looking to integrate LLM RAG pipelines into our Django backend.",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/submit/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"submit",
+								""
+							]
+						},
+						"description": "Submits a client inquiry using standard HTML form URL-encoded body."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. External Webhook Integrations",
+			"item": [
+				{
+					"name": "Webhook New Lead (Valid Bearer Token)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{webhook_secret}}"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Zapier Automated Lead\",\n  \"email\": \"lead@zapier-inbound.org\",\n  \"phone\": \"+1 800 555 0199\",\n  \"service_type\": \"automation\",\n  \"budget_range\": \"1k_5k\",\n  \"message\": \"Inbound lead captured via Zapier webhook integration from Typeform.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/webhook/new-lead/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"webhook",
+								"new-lead",
+								""
+							]
+						},
+						"description": "CSRF-exempt external webhook endpoint for Zapier, n8n, Make.com. Authenticated via Bearer token."
+					},
+					"response": []
+				},
+				{
+					"name": "Webhook New Lead (Invalid Token - 401 Unauthorized)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer invalid_secret_token"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Unauthorized Sender\",\n  \"email\": \"bad@test.com\",\n  \"service_type\": \"api\",\n  \"message\": \"This request should be rejected with 401 Unauthorized.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/webhook/new-lead/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"webhook",
+								"new-lead",
+								""
+							]
+						},
+						"description": "Demonstrates security enforcement: returns HTTP 401 when Bearer token is missing or invalid."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Lead Management (Admin REST API)",
+			"item": [
+				{
+					"name": "List All Leads",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/leads/api/leads/?status=new",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"api",
+								"leads",
+								""
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "new",
+									"description": "Filter by status: new, contacted, in_progress, converted, archived"
+								},
+								{
+									"key": "service_type",
+									"value": "full_stack",
+									"disabled": true,
+									"description": "Filter by service_type"
+								}
+							]
+						},
+						"description": "Retrieves list of leads with nested task objects. Requires staff admin session cookie."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Lead Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/leads/api/leads/{{lead_id}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"api",
+								"leads",
+								"{{lead_id}}",
+								""
+							]
+						},
+						"description": "Fetches a single lead record by primary key, including attached CRM tasks."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Lead Status",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"contacted\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/api/leads/{{lead_id}}/status/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"api",
+								"leads",
+								"{{lead_id}}",
+								"status",
+								""
+							]
+						},
+						"description": "Updates pipeline status of a lead (choices: new, contacted, in_progress, converted, archived). Triggers WhatsApp status update alert."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Lead",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/leads/api/leads/{{lead_id}}/delete/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"api",
+								"leads",
+								"{{lead_id}}",
+								"delete",
+								""
+							]
+						},
+						"description": "Permanently deletes a lead record and cascades deletion to associated tasks."
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Task Management (Admin REST API)",
+			"item": [
+				{
+					"name": "Create Task for Lead",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"lead\": {{lead_id}},\n  \"title\": \"Schedule Discovery Call\",\n  \"details\": \"Prepare proposal deck and timeline estimate for client call.\",\n  \"priority\": \"high\",\n  \"status\": \"pending\",\n  \"due_date\": \"2026-08-10\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/api/tasks/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"api",
+								"tasks",
+								""
+							]
+						},
+						"description": "Creates a new CRM task linked to a specified lead."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Single Task Detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/leads/api/tasks/{{task_id}}/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"api",
+								"tasks",
+								"{{task_id}}",
+								""
+							]
+						},
+						"description": "Fetches task details by primary key."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Task (Partial)",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"status\": \"done\",\n  \"details\": \"Discovery call completed successfully. Proposal sent to client.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/leads/api/tasks/{{task_id}}/update/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"api",
+								"tasks",
+								"{{task_id}}",
+								"update",
+								""
+							]
+						},
+						"description": "Partially updates a task record (priority, status, details, due_date)."
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Task",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/leads/api/tasks/{{task_id}}/delete/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"leads",
+								"api",
+								"tasks",
+								"{{task_id}}",
+								"delete",
+								""
+							]
+						},
+						"description": "Permanently deletes a task record."
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
